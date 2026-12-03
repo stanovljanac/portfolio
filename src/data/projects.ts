@@ -14,31 +14,25 @@ export type Project = {
   url: string;
   /** Desktop screenshot, 16:10, top of the page. */
   shot: Shot;
-  /** A full-width card (the business websites), every second one mirrored. */
-  wide?: boolean;
+  /** Its group on /projects/ (and its filter): the websites get full-width
+      cards, every second one mirrored; the web apps share a row. */
+  type: "website" | "app";
+  /** Only on /projects/, not in the home page's carousel. */
+  pageOnly?: boolean;
 };
 
 /* 16:10 WebP screenshots at 640/960/1280/1600 px (public/projects/README.txt). */
-const webp = (slug: string): Shot => ({
+export const webp = (slug: string): Shot => ({
   src: `/projects/${slug}-960.webp`,
   srcSet: [640, 960, 1280, 1600].map((w) => `/projects/${slug}-${w}.webp ${w}w`).join(", "),
   width: 1440,
   height: 900,
 });
 
-/* In the order they are shown: the wide ones first, the others share a
-   row. The hero fans out the hair salon, Keeper and Invoice (Hero.tsx). */
+/* In the order they are shown, the one Mihailo chose (2026-12-03): the
+   hair salon, the studio, the spa, then the web apps. The hero fans out
+   the hair salon, Keeper and Invoice (Hero.tsx). */
 export const PROJECTS: Project[] = [
-  {
-    slug: "web-studio-demo",
-    name: "Northlane Studio",
-    kind: "Web agency website",
-    desc: "Professional website for a web agency that serves small businesses: work, services and starting prices, process, FAQ and a contact form.",
-    stack: ["Vite", "React", "TypeScript"],
-    url: "https://demostudio.mihailobuilds.com/",
-    shot: webp("web-studio-demo"),
-    wide: true,
-  },
   {
     slug: "mb-hair-salon",
     name: "MB Hair Salon",
@@ -47,7 +41,17 @@ export const PROJECTS: Project[] = [
     stack: ["Vite", "Three.js", "JavaScript"],
     url: "https://demohairsalon.mihailobuilds.com/",
     shot: webp("mb-hair-salon"),
-    wide: true,
+    type: "website",
+  },
+  {
+    slug: "web-studio-demo",
+    name: "Northlane Studio",
+    kind: "Web agency website",
+    desc: "Professional website for a web agency that serves small businesses: work, services and starting prices, process, FAQ and a contact form.",
+    stack: ["Vite", "React", "TypeScript"],
+    url: "https://demostudio.mihailobuilds.com/",
+    shot: webp("web-studio-demo"),
+    type: "website",
   },
   {
     slug: "mb-spa-beauty",
@@ -57,7 +61,18 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "Three.js", "Tailwind CSS", "MapLibre"],
     url: "https://mb-spa-beaty.vercel.app/",
     shot: webp("mb-spa-beauty"),
-    wide: true,
+    type: "website",
+  },
+  {
+    slug: "animated-tales",
+    name: "Animated Tales",
+    kind: "YouTube channel website",
+    desc: "Website for a YouTube channel of history and myth, drawn by hand in 2D. A story map puts every episode where it happened, by era and region.",
+    stack: ["JavaScript", "SVG", "CSS", "Cloudflare Pages"],
+    url: "https://animatedtales.mihailobuilds.com/",
+    shot: webp("animated-tales-banner"),
+    type: "website",
+    pageOnly: true,
   },
   {
     slug: "keeper",
@@ -67,6 +82,7 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "Supabase", "Tailwind CSS", "Resend"],
     url: "https://keeper.mihailobuilds.com/",
     shot: webp("keeper"),
+    type: "app",
   },
   {
     slug: "invoice",
@@ -76,15 +92,9 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "Supabase", "Stripe", "Resend"],
     url: "https://invoice.mihailobuilds.com/",
     shot: webp("invoice"),
+    type: "app",
   },
 ];
-
-/* The order Mihailo chose for the new layouts (B, C and /projects/, on
-   2026-12-03): the hair salon, the spa, the studio, then the web apps.
-   PROJECTS keeps the live site's order while the layouts are compared. */
-export const SHOWCASE: Project[] = ["mb-hair-salon", "mb-spa-beauty", "web-studio-demo", "keeper", "invoice"].map(
-  (slug) => PROJECTS.find((p) => p.slug === slug)!,
-);
 
 /* The bachelor thesis: no screenshot, but the pipeline it runs. */
 export const THESIS = {

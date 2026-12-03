@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties } from "react";
 import { Tag } from "../ds";
-import { PROJECTS, THESIS, type Project } from "../data/projects";
+import { THESIS, type Project } from "../data/projects";
 import { usePointerVars, useRunOnView } from "../lib/motion";
 import { BrowserFrame } from "./BrowserFrame";
 import { CheckIcon, ExternalIcon, GithubIcon } from "./icons";
@@ -51,13 +51,14 @@ export function ProjectCard({ p, wide = false, flip = false }: { p: Project; wid
 }
 
 /* When the card comes into view, the pipeline "runs": each step passes in
-   turn, then the flows get their checks (data-run, see .thesis in site.css). */
+   turn, then the flows get their checks (data-run, see .thesis in site.css).
+   #thesis is where the Experience timeline's thesis link leads. */
 export function ThesisCard() {
   const t = THESIS;
   const card = useRef<HTMLElement>(null);
   const run = useRunOnView(card);
   return (
-    <article ref={card} className="thesis" data-run={run} aria-labelledby="p-thesis">
+    <article ref={card} id="thesis" className="thesis" data-run={run} aria-labelledby="p-thesis">
       <div className="thesis__body">
         <p className="proj__kind">{t.kind}</p>
         <h3 id="p-thesis" className="thesis__name">
@@ -101,33 +102,5 @@ export function ThesisCard() {
         </div>
       </div>
     </article>
-  );
-}
-
-/* The business websites full width (screenshot left, then right, then
-   left), then the web apps side by side. */
-const WIDE = PROJECTS.filter((p) => p.wide);
-const REST = PROJECTS.filter((p) => !p.wide);
-
-export function Projects() {
-  return (
-    <section id="projects" className="section section--alt" aria-labelledby="projects-title">
-      <div className="container">
-        <div className="section__head">
-          <h2 id="projects-title" className="section__title">
-            Projects
-          </h2>
-        </div>
-        {WIDE.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} wide flip={i % 2 === 1} />
-        ))}
-        <div className="proj-grid">
-          {REST.map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
-        </div>
-        <ThesisCard />
-      </div>
-    </section>
   );
 }

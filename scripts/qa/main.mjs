@@ -39,12 +39,14 @@ for (const w of [320, 375, 1440]) {
   await page.evaluate(() => document.fonts.ready);
   await scrollThrough(page);
   /* .page clips horizontal overflow, so a scrollbar never shows it: also look
-     for elements reaching past the viewport. */
+     for elements reaching past the viewport. The carousel's other slides are
+     off to the side by design, inside its track, which clips them (the
+     track itself is still checked). */
   const info = await page.evaluate(() => ({
     cls: window.__cls,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     outside: [...document.querySelectorAll("main *, footer *")]
-      .filter((e) => e.getClientRects().length)
+      .filter((e) => e.getClientRects().length && !e.closest(".carousel__track > *"))
       .filter((e) => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 0.5 || r.left < -0.5; })
       .map((e) => e.tagName.toLowerCase() + "." + String(e.className?.baseVal ?? e.className).split(" ")[0]),
   }));
