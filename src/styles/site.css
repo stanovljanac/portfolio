@@ -215,8 +215,8 @@ mark.ph {
 .proj .browser__view { overflow: hidden; }
 .proj .browser__view img { transform-origin: 50% 0; transition: transform 700ms var(--ease-out); }
 .proj:hover .browser__view img { transform: scale(1.06) translate(calc(var(--mx) * -3%), calc(var(--my) * -2%)); }
-/* The first two projects: the screenshot on the left, the text on the
-   right; the second one mirrored (--flip). */
+/* The business websites: the screenshot on the left, the text on the
+   right; every second one mirrored (--flip). */
 .proj--wide { --tilt: 2.5deg; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
 .proj--wide + .proj--wide { margin-top: var(--space-5); }
 .proj--wide .proj__frame { margin: var(--space-6); }

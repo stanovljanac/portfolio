@@ -14,6 +14,8 @@ export type Project = {
   url: string;
   /** Desktop screenshot, 16:10, top of the page. */
   shot: Shot;
+  /** A full-width card (the business websites), every second one mirrored. */
+  wide?: boolean;
 };
 
 /* 16:10 WebP screenshots at 640/960/1280/1600 px (public/projects/README.txt). */
@@ -24,9 +26,8 @@ const webp = (slug: string): Shot => ({
   height: 900,
 });
 
-/* In the order they are shown: the first two get full-width cards (the
-   second mirrored), the others share a row. The hero fans out the three
-   after the studio demo. */
+/* In the order they are shown: the wide ones first, the others share a
+   row. The hero fans out the hair salon, Keeper and Invoice (Hero.tsx). */
 export const PROJECTS: Project[] = [
   {
     slug: "web-studio-demo",
@@ -36,6 +37,7 @@ export const PROJECTS: Project[] = [
     stack: ["Vite", "React", "TypeScript"],
     url: "https://demostudio.mihailobuilds.com/",
     shot: webp("web-studio-demo"),
+    wide: true,
   },
   {
     slug: "mb-hair-salon",
@@ -45,6 +47,17 @@ export const PROJECTS: Project[] = [
     stack: ["Vite", "Three.js", "JavaScript"],
     url: "https://demohairsalon.mihailobuilds.com/",
     shot: webp("mb-hair-salon"),
+    wide: true,
+  },
+  {
+    slug: "mb-spa-beauty",
+    name: "MB Spa & Beauty",
+    kind: "Business website",
+    desc: "Demo website for a made-up spa and beauty salon: treatments and prices in a 3D house you open room by room, reviews, opening hours and a map.",
+    stack: ["Next.js", "Three.js", "Tailwind CSS", "MapLibre"],
+    url: "https://mb-spa-beaty.vercel.app/",
+    shot: webp("mb-spa-beauty"),
+    wide: true,
   },
   {
     slug: "keeper",

@@ -104,8 +104,12 @@ function ThesisCard() {
   );
 }
 
+/* The business websites full width (screenshot left, then right, then
+   left), then the web apps side by side. */
+const WIDE = PROJECTS.filter((p) => p.wide);
+const REST = PROJECTS.filter((p) => !p.wide);
+
 export function Projects() {
-  const [first, second, ...rest] = PROJECTS;
   return (
     <section id="projects" className="section section--alt" aria-labelledby="projects-title">
       <div className="container">
@@ -114,10 +118,11 @@ export function Projects() {
             Projects
           </h2>
         </div>
-        <ProjectCard p={first} wide />
-        <ProjectCard p={second} wide flip />
+        {WIDE.map((p, i) => (
+          <ProjectCard key={p.slug} p={p} wide flip={i % 2 === 1} />
+        ))}
         <div className="proj-grid">
-          {rest.map((p) => (
+          {REST.map((p) => (
             <ProjectCard key={p.slug} p={p} />
           ))}
         </div>
