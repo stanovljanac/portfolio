@@ -69,6 +69,18 @@ export const CapIcon = (p: P) => (
   </svg>
 );
 
+export const ArrowRightIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth={2} {...stroke} {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+export const ArrowLeftIcon = (p: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth={2} {...stroke} {...p}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </svg>
+);
+
 export const CheckIcon = (p: P) => (
   <svg viewBox="0 0 24 24" strokeWidth={2} {...stroke} {...p}>
     <path d="M20 6 9 17l-5-5" />

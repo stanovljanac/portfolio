@@ -11,7 +11,7 @@ import { CheckIcon, ExternalIcon, GithubIcon } from "./icons";
 const SHOT_SIZES = "(max-width: 760px) calc(100vw - 66px), (max-width: 1180px) calc(50vw - 74px), 500px";
 const WIDE_SIZES = "(max-width: 900px) calc(100vw - 66px), (max-width: 1180px) calc(60vw - 60px), 640px";
 
-function Stack({ items }: { items: string[] }) {
+export function Stack({ items }: { items: string[] }) {
   return (
     <ul className="proj__stack" aria-label="Tech stack">
       {items.map((t) => (
@@ -26,7 +26,7 @@ function Stack({ items }: { items: string[] }) {
 /* The whole card is one link: the "Visit site" link's ::after covers it.
    On hover it tilts toward the pointer (--mx/--my, see .proj in site.css).
    A wide card shows the screenshot left; `flip` puts it on the right. */
-function ProjectCard({ p, wide = false, flip = false }: { p: Project; wide?: boolean; flip?: boolean }) {
+export function ProjectCard({ p, wide = false, flip = false }: { p: Project; wide?: boolean; flip?: boolean }) {
   const card = useRef<HTMLElement>(null);
   usePointerVars(card);
   const className = ["proj", wide && "proj--wide", flip && "proj--flip"].filter(Boolean).join(" ");
@@ -52,7 +52,7 @@ function ProjectCard({ p, wide = false, flip = false }: { p: Project; wide?: boo
 
 /* When the card comes into view, the pipeline "runs": each step passes in
    turn, then the flows get their checks (data-run, see .thesis in site.css). */
-function ThesisCard() {
+export function ThesisCard() {
   const t = THESIS;
   const card = useRef<HTMLElement>(null);
   const run = useRunOnView(card);

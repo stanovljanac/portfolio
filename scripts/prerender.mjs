@@ -1,6 +1,7 @@
-// Prerenders the React app into the built index.html, so the page ships its
-// real content (not an empty <div id="root">), then fills in the site URL
-// and the JSON-LD, and checks for leftover [[…]] placeholders.
+// Prerenders the React app into the built pages (index.html and
+// projects/index.html), so each ships its real content (not an empty
+// <div id="root">), then fills in the site URL and the JSON-LD, and checks
+// for leftover [[…]] placeholders.
 // Runs after `vite build` and `vite build --ssr src/entry-server.tsx`.
 import fs from "node:fs";
 import path from "node:path";
@@ -17,18 +18,24 @@ const ssrDir = path.join(root, "dist-ssr");
 
 const { render, personJsonLd } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
-const page = path.join(dist, "index.html");
-const html = fs.readFileSync(page, "utf8");
-for (const marker of ["<!--app-html-->", "<!--json-ld-->"]) {
-  if (!html.includes(marker)) throw new Error(`Missing ${marker} in index.html`);
+/* Each page: its built HTML file, what App renders there, and whether it
+   carries the Person JSON-LD (the home page only). */
+const PAGES = [
+  { file: "index.html", page: "home", jsonLd: true },
+  { file: "projects/index.html", page: "projects", jsonLd: false },
+];
+
+for (const p of PAGES) {
+  const file = path.join(dist, p.file);
+  let html = fs.readFileSync(file, "utf8");
+  const markers = ["<!--app-html-->", ...(p.jsonLd ? ["<!--json-ld-->"] : [])];
+  for (const marker of markers) {
+    if (!html.includes(marker)) throw new Error(`Missing ${marker} in ${p.file}`);
+  }
+  html = html.replace("<!--app-html-->", render(p.page));
+  if (p.jsonLd) html = html.replace("<!--json-ld-->", `<script type="application/ld+json">${personJsonLd(SITE_URL)}</script>`);
+  fs.writeFileSync(file, html.replaceAll("__SITE_URL__", SITE_URL));
 }
-fs.writeFileSync(
-  page,
-  html
-    .replace("<!--app-html-->", render())
-    .replace("<!--json-ld-->", `<script type="application/ld+json">${personJsonLd(SITE_URL)}</script>`)
-    .replaceAll("__SITE_URL__", SITE_URL),
-);
 
 for (const f of ["sitemap.xml", "robots.txt"]) {
   const file = path.join(dist, f);
@@ -36,10 +43,10 @@ for (const f of ["sitemap.xml", "robots.txt"]) {
 }
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log("prerendered index.html");
+console.log(`prerendered ${PAGES.map((p) => p.file).join(", ")}`);
 
 const leftovers = [];
-for (const f of ["index.html", "sitemap.xml", "robots.txt"]) {
+for (const f of [...PAGES.map((p) => p.file), "sitemap.xml", "robots.txt"]) {
   const found = findPlaceholders(fs.readFileSync(path.join(dist, f), "utf8"));
   if (found.length) leftovers.push(`  ${f}: ${found.join(", ")}`);
 }

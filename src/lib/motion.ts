@@ -5,7 +5,7 @@ import { useEffect, useState, type RefObject } from "react";
    nothing with reduced motion (or on touch, for the pointer effects). */
 
 const query = (q: string) => typeof matchMedia === "function" && matchMedia(q).matches;
-const motionOK = () => query("(prefers-reduced-motion: no-preference)");
+export const motionOK = () => query("(prefers-reduced-motion: no-preference)");
 const finePointer = () => motionOK() && query("(hover: hover) and (pointer: fine)");
 
 /* Writes the pointer's position over `area` to --mx and --my on `target`,

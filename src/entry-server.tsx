@@ -1,14 +1,14 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import App from "./App";
+import App, { type Page } from "./App";
 import { PROFILE } from "./data/profile";
 
 /* Used only at build time by scripts/prerender.mjs. */
 
-export function render(): string {
+export function render(page: Page = "home"): string {
   return renderToString(
     <StrictMode>
-      <App />
+      <App page={page} />
     </StrictMode>,
   );
 }

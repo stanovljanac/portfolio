@@ -2,14 +2,14 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { inject } from "@vercel/analytics";
 import "./styles/index.css";
-import App from "./App";
+import App, { pageFromPath } from "./App";
 
 /* Production HTML is prerendered (scripts/prerender.mjs), so we hydrate it;
    in dev the root is empty and we render from scratch. */
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <App />
+    <App page={pageFromPath(location.pathname)} />
   </StrictMode>
 );
 
