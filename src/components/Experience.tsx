@@ -1,11 +1,12 @@
 import { PROFILE } from "../data/profile";
 import { experienceLabel } from "../lib/experience";
 import { BriefcaseIcon, CapIcon } from "./icons";
-import { usePreview } from "./Preview";
 import { ThesisCard } from "./Projects";
 
 /* Work and education from the CV, with the skills next to them; each
-   entry is marked with an icon on the timeline.
+   entry is marked with an icon on the timeline. The bachelor thesis card
+   closes the section (Mihailo's choice, 2026-12-03); the studies entry
+   links to it.
    The employer is deliberately not named. */
 const DUTIES = [
   "Manual testing of websites for functionality, usability and WCAG compliance",
@@ -23,10 +24,6 @@ const SKILLS = [
 
 export function Experience() {
   const { role, qaSince, qaSinceLabel, education } = PROFILE;
-  /* The thesis card: at the end of this section in version 2, under About
-     in version 3, only on /projects/ in version 1 (Preview.tsx). */
-  const { version } = usePreview();
-  const thesisHref = version === "1" ? "/projects/#testing" : "#thesis";
   const length = experienceLabel(qaSince, new Date(__BUILD_DATE__));
   return (
     <section id="experience" className="section section--alt" aria-labelledby="experience-title">
@@ -62,7 +59,7 @@ export function Experience() {
               </p>
               <ul className="timeline__list">
                 <li>
-                  Thesis: <a href={thesisHref}>Accessibility CI Testing</a>
+                  Thesis: <a href="#thesis">Accessibility CI Testing</a>
                 </li>
                 <li>Team project: Volta, a web app for monitoring an energy microgrid (Angular, C#, MongoDB, SQLite)</li>
               </ul>
@@ -84,11 +81,9 @@ export function Experience() {
             ))}
           </div>
         </div>
-        {version === "2" ? (
-          <div className="exp__thesis">
-            <ThesisCard />
-          </div>
-        ) : null}
+        <div className="exp__thesis">
+          <ThesisCard />
+        </div>
       </div>
     </section>
   );

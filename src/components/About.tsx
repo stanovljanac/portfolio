@@ -1,12 +1,9 @@
 import { PROFILE } from "../data/profile";
 import { GithubIcon, InstagramIcon, LinkedinIcon, PinIcon } from "./icons";
-import { usePreview } from "./Preview";
-import { ThesisCard } from "./Projects";
 
 /* Who is behind the projects: the portrait, where I am, my profiles. */
 export function About() {
   const { name, photo, location, qaSinceLabel, linkedin, github, instagram } = PROFILE;
-  const { version } = usePreview();
   const links = [
     { href: linkedin, label: "LinkedIn", icon: <LinkedinIcon /> },
     { href: github, label: "GitHub", icon: <GithubIcon /> },
@@ -51,12 +48,6 @@ export function About() {
           </ul>
         </div>
       </div>
-      {/* Version 3 (Preview.tsx): the bachelor thesis under About. */}
-      {version === "3" ? (
-        <div className="container about__thesis">
-          <ThesisCard />
-        </div>
-      ) : null}
     </section>
   );
 }

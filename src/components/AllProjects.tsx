@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { PROJECTS } from "../data/projects";
 import { ArrowLeftIcon } from "./icons";
 import { ProjectCard, ThesisCard } from "./Projects";
-import { useTalesShot } from "./Preview";
 
 /* The /projects/ page: every project, grouped, with a filter by group next
    to the title. The home page's carousel links here. The filter is kept in
@@ -37,7 +36,6 @@ function Group({ id, title, count, children }: { id: string; title: string; coun
 }
 
 export function AllProjects() {
-  const withShot = useTalesShot();
   const [filter, setFilter] = useState<Filter>("all");
   const [said, setSaid] = useState("");
 
@@ -89,7 +87,7 @@ export function AllProjects() {
           {shows("websites") ? (
             <Group {...GROUPS[0]}>
               {WEBSITES.map((p, i) => (
-                <ProjectCard key={p.slug} p={withShot(p)} wide flip={i % 2 === 1} />
+                <ProjectCard key={p.slug} p={p} wide flip={i % 2 === 1} />
               ))}
             </Group>
           ) : null}

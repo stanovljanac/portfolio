@@ -3,7 +3,9 @@
    - keyboard: the skip link comes first and moves focus to the content
    - every in-page anchor has a target; opening /#section directly (and
      reloading) lands on that section below the fixed nav
-   - every external link answers 2xx (HEAD, GET as a fallback); LinkedIn
+   - /projects/: every group and card without JavaScript, and the filter
+     shows one group at a time
+   - every external link (on both pages) answers 2xx (HEAD, GET as a fallback); LinkedIn
      answers 999 to every script, so it is only reported
    - "Download CV" serves a PDF with the right file name, or reports the placeholder
    - the QA experience label matches the build date
@@ -88,14 +90,46 @@ log("\n--- anchors");
   }
 }
 
+log("\n--- /projects/");
+{
+  const ctx = await newContext(b, { javaScriptEnabled: false });
+  const p = await ctx.newPage();
+  const res = await p.goto(BASE + "/projects/");
+  const r = await p.evaluate(() => ({
+    h1: document.querySelector("h1")?.textContent,
+    groups: [...document.querySelectorAll("main section[id]")].map((s) => s.id).join(", "),
+    cards: document.querySelectorAll("main .proj, main .thesis").length,
+  }));
+  log(`no JS: HTTP ${res.status()} | h1: ${r.h1} | groups: ${r.groups} | cards: ${r.cards}`);
+  if (res.status() !== 200 || r.h1 !== "All projects" || r.groups !== "websites, apps, testing" || r.cards !== 7) fail("/projects/ without JavaScript");
+  await ctx.close();
+  const c = await newContext(b);
+  const t = await c.newPage();
+  await t.goto(BASE + "/projects/", { waitUntil: "networkidle" });
+  const seen = [];
+  for (const [label, want] of [["Web apps", "apps"], ["Testing", "testing"], ["Websites", "websites"], ["All", "websites, apps, testing"]]) {
+    await t.click(`.filter__btn:has-text("${label}")`);
+    const got = await t.evaluate(() => [...document.querySelectorAll("main section[id]")].map((s) => s.id).join(", "));
+    seen.push(`${label}: ${got}`);
+    if (got !== want) fail(`filter ${label} shows ${got}`);
+  }
+  log("filter:", seen.join(" | "));
+  await c.close();
+}
+
 log("\n--- external links answer 2xx");
 {
   const ctx = await newContext(b);
   const p = await ctx.newPage();
-  await p.goto(BASE + "/", { waitUntil: "networkidle" });
-  const links = await p.evaluate(() =>
-    [...new Set([...document.querySelectorAll("a[href^='http']")].map((a) => a.href))],
-  );
+  const links = new Set();
+  const blank = [];
+  for (const path of ["/", "/projects/"]) {
+    await p.goto(BASE + path, { waitUntil: "networkidle" });
+    for (const href of await p.evaluate(() => [...document.querySelectorAll("a[href^='http']")].map((a) => a.href))) links.add(href);
+    blank.push(...(await p.evaluate(() =>
+      [...document.querySelectorAll("a[target='_blank']")].filter((a) => !/noopener/.test(a.rel)).map((a) => a.href),
+    )));
+  }
   for (const url of links) {
     let status = 0;
     for (const method of ["HEAD", "GET"]) {
@@ -111,9 +145,6 @@ log("\n--- external links answer 2xx");
     log(String(status).padEnd(4), url, bot ? "(LinkedIn blocks scripts; check it in a browser)" : "");
     if (!ok && !bot) fail(`link ${url} → ${status}`);
   }
-  const blank = await p.evaluate(() =>
-    [...document.querySelectorAll("a[target='_blank']")].filter((a) => !/noopener/.test(a.rel)).map((a) => a.href),
-  );
   if (blank.length) fail(`target=_blank without noopener: ${blank.join(", ")}`);
   await ctx.close();
 }

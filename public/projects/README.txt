@@ -12,15 +12,11 @@ Project screenshots used on the site (src/data/projects.ts).
   keeper-{640,960,1280,1600}.webp            Keeper
   invoice-{640,960,1280,1600}.webp           Invoice Generator: my own dashboard,
                                              the live app needs a login
-  animated-tales-{banner,map,tale,episodes}-{640,960,1280,1600}.webp
-                                             Animated Tales, four candidates
-                                             while Mihailo picks one (2026-12-03,
-                                             src/components/Preview.tsx): the
-                                             banner hero, the story map opened,
-                                             the Marathon tale open on the map,
-                                             the Episodes section; from the live
-                                             site. The chosen one becomes
-                                             animated-tales-{w}.webp, the rest go
+  animated-tales-{640,960,1280,1600}.webp    Animated Tales: the banner hero with
+                                             the nav, from the live site (chosen
+                                             by Mihailo on 2026-12-03 over the
+                                             story map, an open tale and the
+                                             Episodes section)
 
 Format
   Desktop 1440x900 @2x, cut to 16:10, WebP at 640/960/1280/1600 px.
@@ -30,5 +26,5 @@ Format
 
 The WebP files come from scripts/capture-projects.mjs on the business-site
 branch (claude/loving-noether-cqi5ff), except web-studio-demo, mb-spa-beauty
-and animated-tales-*: 1440x900 @2x Playwright screenshots exported with
+and animated-tales: 1440x900 @2x Playwright screenshots exported with
 sharp at the same settings (WebP quality 82, smartSubsample, effort 6).

@@ -22,7 +22,7 @@ export type Project = {
 };
 
 /* 16:10 WebP screenshots at 640/960/1280/1600 px (public/projects/README.txt). */
-export const webp = (slug: string): Shot => ({
+const webp = (slug: string): Shot => ({
   src: `/projects/${slug}-960.webp`,
   srcSet: [640, 960, 1280, 1600].map((w) => `/projects/${slug}-${w}.webp ${w}w`).join(", "),
   width: 1440,
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     desc: "Website for a YouTube channel of history and myth, drawn by hand in 2D. A story map puts every episode where it happened, by era and region.",
     stack: ["JavaScript", "SVG", "CSS", "Cloudflare Pages"],
     url: "https://animatedtales.mihailobuilds.com/",
-    shot: webp("animated-tales-banner"),
+    shot: webp("animated-tales"),
     type: "website",
     pageOnly: true,
   },

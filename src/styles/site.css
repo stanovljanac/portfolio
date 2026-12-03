@@ -373,29 +373,6 @@ mark.ph {
 .allp__label::after { content: ""; flex: 1; height: 1px; background: var(--border-default); }
 .allp__group > .proj-grid, .allp__group > .thesis { margin-top: 0; }
 
-/* --- Version switcher (preview only, Preview.tsx) --------- */
-.vswitch {
-  position: fixed; left: 50%; bottom: 16px; z-index: var(--z-overlay); translate: -50% 0;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; width: max-content; max-width: calc(100vw - 16px); padding: 5px;
-  border-radius: 24px; background: rgba(18, 27, 49, 0.92); border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-xl); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font: var(--fw-medium) 0.8125rem/1 var(--font-sans);
-}
-.vswitch__group { display: flex; align-items: center; gap: 2px; }
-.vswitch__group + .vswitch__group { padding-left: 10px; border-left: 1px solid var(--border-strong); }
-.vswitch__label { padding: 0 8px 0 10px; color: var(--text-muted); white-space: nowrap; }
-.vswitch__btn {
-  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; cursor: pointer;
-  border: 0; border-radius: var(--radius-full); background: none; color: var(--text-secondary); white-space: nowrap;
-}
-.vswitch__btn b { font: var(--fw-medium) 0.75rem/1 var(--font-mono); color: var(--text-muted); }
-.vswitch__btn:hover { color: var(--text-primary); background: var(--surface-3); }
-.vswitch__btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.vswitch__btn[aria-pressed="true"] b { color: var(--on-accent); }
-.vswitch__short { display: none; }
-.vswitch__close { margin-left: -6px; width: 34px; height: 34px; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
-.vswitch__close:hover { color: var(--text-primary); background: var(--surface-3); }
-
 /* --- About ------------------------------------------------ */
 .about { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-10); align-items: center; }
 /* The portrait, ringed like a focused element: the outline every page
@@ -425,10 +402,6 @@ mark.ph {
 }
 .about__links a:hover { color: var(--text-primary); text-decoration-color: var(--accent-text); }
 .about__links svg { flex: none; width: 17px; height: 17px; }
-/* Version 3 (preview): the thesis card under About. */
-.about__thesis { margin-top: var(--space-10); }
-.about__thesis > .thesis, .exp__thesis > .thesis { margin-top: 0; }
-.thesis { scroll-margin-top: 88px; }
 
 /* --- Experience ------------------------------------------- */
 .exp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-10); align-items: start; }
@@ -451,8 +424,10 @@ mark.ph {
 .timeline__list a:hover { text-decoration-color: var(--accent-text); }
 
 .skills { display: grid; gap: var(--space-6); }
-/* Version 2 (preview): the thesis card at the end of Experience. */
+/* The bachelor thesis card closes the section; the timeline links to it. */
 .exp__thesis { margin-top: var(--space-10); }
+.exp__thesis > .thesis { margin-top: 0; }
+.thesis { scroll-margin-top: 88px; }
 .skills__title { margin-bottom: var(--space-3); font: var(--fw-semibold) 1rem/1.3 var(--font-sans); letter-spacing: 0; }
 
 /* --- Contact ---------------------------------------------- */
@@ -563,10 +538,9 @@ mark.ph {
   .section { padding: var(--space-10) 0; }
   .allp { padding: 112px 0 var(--space-10); }
   .carousel__btn { width: 44px; height: 44px; }
-  .vswitch__label { display: none; }
   .filter { width: 100%; overflow-x: auto; scrollbar-width: none; }
   .filter__btn { flex: 1 0 auto; justify-content: center; padding: 0 12px; }
-  .about__thesis, .exp__thesis { margin-top: var(--space-8); }
+  .exp__thesis { margin-top: var(--space-8); }
   .nav__links { display: none; }
   .nav__cta { margin-left: auto; }
   .hero { padding: 112px 0 var(--space-10); }
@@ -574,15 +548,9 @@ mark.ph {
   .about__photo { width: 140px; margin: 5px; outline-offset: 5px; justify-self: center; }
   .proj-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 1100px) {
-  .vswitch__long { display: none; }
-  .vswitch__short { display: inline; }
-}
 @media (max-width: 640px) {
   .container, .nav__inner { padding-left: var(--space-4); padding-right: var(--space-4); }
   .carousel { --gutter: var(--space-4); }
-  .vswitch__btn { padding: 0 10px; gap: 5px; }
-  .vswitch__group + .vswitch__group { padding-left: 0; border-left: 0; }
   .nav__inner { gap: var(--space-3); }
   .hero__cta .mb-btn { height: 44px; padding: 0 18px; font-size: var(--text-sm); }
   .contact__row { grid-template-columns: 1fr; }
@@ -599,12 +567,18 @@ mark.ph {
   .browser__url { padding: 2px 8px; font-size: 10px; }
 }
 /* The four pills fit a phone without their counts (each group's heading
-   still shows its count). */
+   still shows its count). The thesis card's pipeline and flows need ~420px
+   side by side; on a phone the flows go under the pipeline, two a row. */
 @media (max-width: 480px) {
   .filter__count { display: none; }
+  .thesis__visual { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-6); }
+  .thesis__group { grid-row: auto; grid-template-rows: none; }
+  .thesis__flows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .thesis__flows li { min-height: 0; }
+}
+@media (max-width: 360px) {
+  .thesis__flows { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 340px) {
   .filter__btn { padding: 0 8px; font-size: 0.8125rem; }
-  .vswitch__short { display: none; }
-  .vswitch__btn b { font-size: 0.8125rem; color: inherit; }
 }

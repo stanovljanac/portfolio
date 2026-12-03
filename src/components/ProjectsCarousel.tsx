@@ -3,7 +3,6 @@ import { PROJECTS } from "../data/projects";
 import { motionOK } from "../lib/motion";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 import { ProjectCard } from "./Projects";
-import { usePreview, useTalesShot } from "./Preview";
 
 /* The Projects section: a carousel, one project per slide, then a link to
    /projects/. The track is a horizontal scroll-snap strip, so touch swipes
@@ -22,14 +21,18 @@ import { usePreview, useTalesShot } from "./Preview";
    areas, so scroll snapping is not disturbed. */
 const EASE = "cubic-bezier(0.37, 0, 0.63, 1)";
 
-function Arrow({ dir, index, last, go, className }: { dir: -1 | 1; index: number; last: number; go: (i: number) => void; className: string }) {
+/* Animated Tales is on /projects/ only. */
+const SLIDES = PROJECTS.filter((p) => !p.pageOnly);
+const LAST = SLIDES.length - 1;
+
+function Arrow({ dir, index, go, className }: { dir: -1 | 1; index: number; go: (i: number) => void; className: string }) {
   const prev = dir < 0;
   return (
     <button
       type="button"
       className={`carousel__btn ${className}`}
       onClick={() => go(index + dir)}
-      disabled={prev ? index === 0 : index === last}
+      disabled={prev ? index === 0 : index === LAST}
       aria-label={prev ? "Previous project" : "Next project"}
     >
       {prev ? <ArrowLeftIcon /> : <ArrowRightIcon />}
@@ -38,12 +41,6 @@ function Arrow({ dir, index, last, go, className }: { dir: -1 | 1; index: number
 }
 
 export function ProjectsCarousel() {
-  const { version } = usePreview();
-  const withShot = useTalesShot();
-  /* Animated Tales is on /projects/ only, except in version 3 (no such page). */
-  const slides = PROJECTS.filter((p) => version === "3" || !p.pageOnly).map(withShot);
-  const last = slides.length - 1;
-
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const glide = useRef<Animation[]>([]);
@@ -67,7 +64,7 @@ export function ProjectsCarousel() {
       frame = requestAnimationFrame(() => {
         const [a, b] = items();
         const step = b ? b.offsetLeft - a.offsetLeft : el.clientWidth;
-        setIndex(Math.min(el.children.length - 1, Math.max(0, Math.round(el.scrollLeft / step))));
+        setIndex(Math.min(LAST, Math.max(0, Math.round(el.scrollLeft / step))));
       });
     };
     /* A swipe or a sideways trackpad scroll takes over from a glide. */
@@ -84,17 +81,10 @@ export function ProjectsCarousel() {
     };
   }, []);
 
-  /* A different set of slides (the preview's versions) starts at the first. */
-  useEffect(() => {
-    stop();
-    track.current?.scrollTo({ left: 0, behavior: "instant" });
-    setIndex(0);
-  }, [slides.length]);
-
   /* Slides out of view can't be focused or clicked (their peek button can). */
   useEffect(() => {
     faces().forEach((face, i) => face.toggleAttribute("inert", i !== index));
-  }, [index, slides.length]);
+  }, [index]);
 
   /* The shown slide's height, as --h on the track: on phones, where the
      cards differ in height, the others are cut to it, so the track is as
@@ -106,7 +96,7 @@ export function ProjectsCarousel() {
     const ro = new ResizeObserver(() => el.style.setProperty("--h", `${face.offsetHeight}px`));
     ro.observe(face);
     return () => ro.disconnect();
-  }, [index, slides.length]);
+  }, [index]);
 
   /* The screenshots load and decode before the carousel is reached, so a
      slide never comes in blank. */
@@ -126,7 +116,7 @@ export function ProjectsCarousel() {
     );
     io.observe(box);
     return () => io.disconnect();
-  }, [slides.length]);
+  }, []);
 
   /* How far the faces are drawn from their place, mid-glide. */
   const drift = () => {
@@ -143,7 +133,7 @@ export function ProjectsCarousel() {
     const el = track.current;
     const all = items();
     if (!el || !all.length) return;
-    const n = Math.min(all.length - 1, Math.max(0, i));
+    const n = Math.min(LAST, Math.max(0, i));
     const from = drift();
     glide.current.forEach((a) => a.cancel());
     glide.current = [];
@@ -175,9 +165,9 @@ export function ProjectsCarousel() {
 
       <div className="carousel" ref={wrap}>
         <div className="carousel__track" ref={track}>
-          {slides.map((p, s) => (
+          {SLIDES.map((p, s) => (
             <div key={p.slug} className={"carousel__item" + (s === index ? " is-active" : "")}>
-              <div className="carousel__slide" role="group" aria-roledescription="slide" aria-label={`${s + 1} of ${slides.length}: ${p.name}`}>
+              <div className="carousel__slide" role="group" aria-roledescription="slide" aria-label={`${s + 1} of ${SLIDES.length}: ${p.name}`}>
                 <ProjectCard p={p} wide />
               </div>
               {s !== index ? (
@@ -186,15 +176,15 @@ export function ProjectsCarousel() {
             </div>
           ))}
         </div>
-        <Arrow dir={-1} index={index} last={last} go={go} className="carousel__side carousel__side--prev" />
-        <Arrow dir={1} index={index} last={last} go={go} className="carousel__side carousel__side--next" />
+        <Arrow dir={-1} index={index} go={go} className="carousel__side carousel__side--prev" />
+        <Arrow dir={1} index={index} go={go} className="carousel__side carousel__side--next" />
       </div>
 
       <div className="container">
         <div className="carousel__foot">
-          <Arrow dir={-1} index={index} last={last} go={go} className="carousel__under" />
+          <Arrow dir={-1} index={index} go={go} className="carousel__under" />
           <div className="carousel__dots">
-            {slides.map((p, s) => (
+            {SLIDES.map((p, s) => (
               <button
                 key={p.slug}
                 type="button"
@@ -205,18 +195,16 @@ export function ProjectsCarousel() {
               />
             ))}
           </div>
-          <Arrow dir={1} index={index} last={last} go={go} className="carousel__under" />
+          <Arrow dir={1} index={index} go={go} className="carousel__under" />
         </div>
-        {version !== "3" ? (
-          <p className="all-link">
-            <a href="/projects/">
-              All projects
-              <ArrowRightIcon />
-            </a>
-          </p>
-        ) : null}
+        <p className="all-link">
+          <a href="/projects/">
+            All projects
+            <ArrowRightIcon />
+          </a>
+        </p>
         <p className="sr-only" aria-live="polite">
-          {`Projects, slide ${index + 1} of ${slides.length}: ${slides[Math.min(index, last)].name}`}
+          {`Projects, slide ${index + 1} of ${SLIDES.length}: ${SLIDES[index].name}`}
         </p>
       </div>
     </section>
