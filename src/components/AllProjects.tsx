@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { PROJECTS } from "../data/projects";
+import { SHOWCASE } from "../data/projects";
 import { ArrowLeftIcon } from "./icons";
 import { ProjectCard, ThesisCard } from "./Projects";
 
 /* The /projects/ page: every project, grouped. The home page (variant B,
-   ProjectsFeatured.tsx) shows the first two and links here. */
-const WEBSITES = PROJECTS.filter((p) => p.wide);
-const APPS = PROJECTS.filter((p) => !p.wide);
+   ProjectsFeatured.tsx) shows the first three and links here. */
+const WEBSITES = SHOWCASE.filter((p) => p.wide);
+const APPS = SHOWCASE.filter((p) => !p.wide);
 
 function Group({ id, title, count, children }: { id: string; title: string; count: number; children: ReactNode }) {
   return (

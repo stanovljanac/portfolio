@@ -256,11 +256,41 @@ mark.ph {
 .all-link svg { width: 20px; height: 20px; color: var(--accent-text); transition: translate var(--dur-base) var(--ease-out); }
 .all-link a:hover svg { translate: 4px 0; }
 
-/* --- Projects, variant C: carousel, two projects per slide ---- */
-.carousel__head { max-width: none; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
-.carousel__nav { flex: none; display: flex; align-items: center; gap: var(--space-3); }
-.carousel__count { margin-right: var(--space-2); font: var(--fw-medium) var(--text-sm)/1 var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.carousel__count b { font-weight: inherit; color: var(--text-primary); }
+/* --- Projects, variant C: carousel, one project per slide ---- */
+/* --pad: from the screen's edge to the container's content (the side
+   margin). The track runs full width, padded by it, so each slide is
+   exactly the container's width; with the gap narrower than the margin,
+   the slides on either side show in the margins. */
+.carousel {
+  --gutter: var(--space-6);
+  --pad: max(var(--gutter), calc((100% - 1180px) / 2 + var(--gutter)));
+  position: relative; scroll-margin-top: 44px;
+}
+/* The vertical padding (taken back by the margin) keeps the cards' hover
+   shadow from being cut. */
+.carousel__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; column-gap: var(--gutter);
+  padding: var(--space-7) var(--pad); margin: calc(var(--space-7) * -1) 0;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+/* Every slide as tall as the tallest, so the arrows stay put. */
+.carousel__item { position: relative; display: grid; scroll-snap-align: start; }
+.carousel__slide { display: grid; transition: opacity var(--dur-slow) var(--ease-out); }
+.carousel__slide > .thesis { margin-top: 0; }
+.carousel__item:not(.is-active) .carousel__slide { opacity: 0.3; }
+.carousel__peek { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+/* One project at a time, so the card is larger than the full-width ones:
+   a bigger screenshot and name. */
+@media (min-width: 901px) {
+  .carousel .proj--wide { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+  .carousel .proj--wide .proj__frame { margin: var(--space-7); }
+  .carousel .proj--wide .proj__body { padding: var(--space-7) var(--space-8) var(--space-7) 0; }
+  .carousel .proj--wide .proj__name { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
+  .carousel .proj--wide .proj__desc { font-size: 1.125rem; }
+}
+
 .carousel__btn {
   flex: none; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; cursor: pointer;
   border-radius: 50%; background: var(--surface-1); border: 1px solid var(--border-strong); color: var(--text-primary);
@@ -269,25 +299,16 @@ mark.ph {
 .carousel__btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent-text); }
 .carousel__btn:disabled { opacity: 0.35; cursor: default; }
 .carousel__btn svg { width: 20px; height: 20px; }
-/* Full width, padded to the container: each slide is exactly the
-   container's width, and with the gap narrower than the side margin, the
-   slides on either side show in the margins. The vertical padding (taken
-   back by the margin) keeps the cards' hover shadow from being cut. */
-.carousel__track {
-  --gutter: var(--space-6);
-  --pad: max(var(--gutter), calc((100% - 1180px) / 2 + var(--gutter)));
-  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; column-gap: var(--gutter);
-  padding: var(--space-7) var(--pad); margin: calc(var(--space-7) * -1) 0;
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
-  scrollbar-width: none;
-}
-.carousel__track::-webkit-scrollbar { display: none; }
-.carousel__item { position: relative; scroll-snap-align: start; }
-.carousel__slide { display: grid; gap: var(--space-5); transition: opacity var(--dur-slow) var(--ease-out); }
-.carousel__slide > .proj--wide + .proj--wide, .carousel__slide > .thesis { margin-top: 0; }
-.carousel__item:not(.is-active) .carousel__slide { opacity: 0.3; }
-.carousel__peek { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-.carousel__foot { display: flex; align-items: center; justify-content: center; gap: var(--space-5); margin-top: var(--space-7); }
+/* At the card's middle: in the side margin, 20px off the card, when there
+   is room; otherwise over the card's edge. Hidden at either end. */
+.carousel__side { position: absolute; top: 50%; z-index: 2; width: 56px; height: 56px; translate: 0 -50%; box-shadow: var(--shadow-lg); }
+.carousel__side svg { width: 22px; height: 22px; }
+.carousel__side--prev { left: max(var(--space-2), calc(var(--pad) - 76px)); }
+.carousel__side--next { right: max(var(--space-2), calc(var(--pad) - 76px)); }
+.carousel__side:disabled { opacity: 0; pointer-events: none; }
+/* Under the card: the dots, and on phones the arrows beside them. */
+.carousel__under { display: none; }
+.carousel__foot { display: flex; align-items: center; justify-content: center; gap: var(--space-5); margin-top: var(--space-6); }
 .carousel__dots { display: flex; gap: 4px; }
 /* 24px tall targets around the small dots; the current one is a dash. */
 .carousel__dot { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; transition: width var(--dur-base) var(--ease-out); }
@@ -466,13 +487,13 @@ mark.ph {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .section__head, .proj, .thesis, .about, .timeline__item, .skills__group, .contact__main, .contact__aside,
-    .all-link, .carousel__track, .allp__label {
+    .all-link, .carousel, .allp__label {
       animation: rise var(--ease-out) both;
       animation-timeline: view();
       animation-range: entry 0% entry 140px;
     }
-    /* In the carousel the track rises as one; the cards in it scroll
-       sideways, where a view() timeline would not mean anything. */
+    /* The carousel rises as one; the cards in it scroll sideways, where a
+       view() timeline would not mean anything. */
     .carousel__track .proj, .carousel__track .thesis { animation: none; }
   }
 }
@@ -481,6 +502,11 @@ mark.ph {
 /* --- Responsive ------------------------------------------- */
 @media (max-width: 900px) {
   .hero { padding: 120px 0 var(--space-10); }
+  .carousel__side { display: none; }
+  .carousel__under { display: grid; }
+  /* Each card at its own height; the others cut to the one in view (--h). */
+  .carousel__track { align-items: start; }
+  .carousel__item:not(.is-active) { max-height: var(--h, none); overflow: hidden; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
   .hero__shots { width: 100%; max-width: 560px; margin: 0 auto; }
   .proj--wide { display: flex; }
@@ -518,8 +544,7 @@ mark.ph {
 }
 @media (max-width: 640px) {
   .container, .nav__inner { padding-left: var(--space-4); padding-right: var(--space-4); }
-  .carousel__track { --gutter: var(--space-4); }
-  .carousel__count { display: none; }
+  .carousel { --gutter: var(--space-4); }
   .vswitch__btn { padding: 0 10px; gap: 5px; }
   .vswitch__long { display: none; }
   .vswitch__short { display: inline; }

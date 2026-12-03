@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
     slug: "web-studio-demo",
     name: "Northlane Studio",
     kind: "Web agency website",
-    desc: "Demo website for a made-up web agency that serves small businesses: work, services and starting prices, process, FAQ and a contact form.",
+    desc: "Professional website for a web agency that serves small businesses: work, services and starting prices, process, FAQ and a contact form.",
     stack: ["Vite", "React", "TypeScript"],
     url: "https://demostudio.mihailobuilds.com/",
     shot: webp("web-studio-demo"),
@@ -78,6 +78,13 @@ export const PROJECTS: Project[] = [
     shot: webp("invoice"),
   },
 ];
+
+/* The order Mihailo chose for the new layouts (B, C and /projects/, on
+   2026-12-03): the hair salon, the spa, the studio, then the web apps.
+   PROJECTS keeps the live site's order while the layouts are compared. */
+export const SHOWCASE: Project[] = ["mb-hair-salon", "mb-spa-beauty", "web-studio-demo", "keeper", "invoice"].map(
+  (slug) => PROJECTS.find((p) => p.slug === slug)!,
+);
 
 /* The bachelor thesis: no screenshot, but the pipeline it runs. */
 export const THESIS = {

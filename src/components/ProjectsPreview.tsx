@@ -6,8 +6,8 @@ import { ProjectsFeatured } from "./ProjectsFeatured";
 
 /* TEMPORARY, for choosing a layout of the Projects section. Three variants:
      A  current   the section as it is on mihailobuilds.com
-     B  link      two projects, then "All projects" → /projects/
-     C  carousel  every project, two per slide, arrows and dots
+     B  link      three projects, then "All projects" → /projects/
+     C  carousel  every project, one per slide, arrows at its sides
    ?projects=current|link|carousel picks one (any page URL), and a switcher
    at the bottom of the screen flips between them in place. The switcher
    shows off production (localhost, Vercel previews), or anywhere with the

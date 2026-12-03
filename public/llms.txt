@@ -11,7 +11,7 @@ One page with Projects, About, Experience and Contact. To get in touch, use the 
 
 ## Projects
 
-- [Northlane Studio](https://demostudio.mihailobuilds.com/): demo website for a made-up web agency that serves small businesses (Vite, React, TypeScript)
+- [Northlane Studio](https://demostudio.mihailobuilds.com/): professional website for a web agency that serves small businesses (Vite, React, TypeScript)
 - [MB Hair Salon](https://demohairsalon.mihailobuilds.com/): a complete business website for a hair salon
 - [MB Spa & Beauty](https://mb-spa-beaty.vercel.app/): website for a spa and beauty salon; every room in 3D with its treatments and prices (Next.js, Three.js)
 - [Keeper](https://keeper.mihailobuilds.com/): a 23-module guide to photographing your partner (Next.js, Supabase)

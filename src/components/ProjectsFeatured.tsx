@@ -1,10 +1,11 @@
-import { PROJECTS } from "../data/projects";
+import { SHOWCASE } from "../data/projects";
 import { ArrowRightIcon } from "./icons";
 import { ProjectCard } from "./Projects";
 
-/* Variant B of the Projects section: the first two projects, then a link
-   to /projects/, the page with all of them (AllProjects.tsx). */
-const FEATURED = PROJECTS.slice(0, 2);
+/* Variant B of the Projects section: three projects (the hair salon, the
+   spa, the studio), then a link to /projects/, the page with all of them
+   (AllProjects.tsx). */
+const FEATURED = SHOWCASE.slice(0, 3);
 
 export function ProjectsFeatured() {
   return (
