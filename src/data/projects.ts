@@ -53,7 +53,7 @@ export const PROJECTS: Project[] = [
     slug: "mb-spa-beauty",
     name: "MB Spa & Beauty",
     kind: "Business website",
-    desc: "Demo website for a made-up spa and beauty salon: treatments and prices in a 3D house you open room by room, reviews, opening hours and a map.",
+    desc: "Website for a spa and beauty salon, designed to turn visitors into bookings. Guests explore every room in 3D, see each treatment with its price and call to book in one tap.",
     stack: ["Next.js", "Three.js", "Tailwind CSS", "MapLibre"],
     url: "https://mb-spa-beaty.vercel.app/",
     shot: webp("mb-spa-beauty"),

@@ -13,7 +13,7 @@ One page with Projects, About, Experience and Contact. To get in touch, use the 
 
 - [Northlane Studio](https://demostudio.mihailobuilds.com/): demo website for a made-up web agency that serves small businesses (Vite, React, TypeScript)
 - [MB Hair Salon](https://demohairsalon.mihailobuilds.com/): a complete business website for a hair salon
-- [MB Spa & Beauty](https://mb-spa-beaty.vercel.app/): demo website for a made-up spa, treatments in a clickable 3D house (Next.js, Three.js)
+- [MB Spa & Beauty](https://mb-spa-beaty.vercel.app/): website for a spa and beauty salon; every room in 3D with its treatments and prices (Next.js, Three.js)
 - [Keeper](https://keeper.mihailobuilds.com/): a 23-module guide to photographing your partner (Next.js, Supabase)
 - [Invoice Generator](https://invoice.mihailobuilds.com/): invoices with tax handling and PDF export, for freelancers (Next.js, Supabase, Resend)
 - [Accessibility CI Testing](https://github.com/stanovljanac/diplomski): bachelor thesis; Playwright and axe-core check a web shop against WCAG in GitHub Actions on every push and pull request

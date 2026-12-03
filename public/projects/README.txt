@@ -6,7 +6,9 @@ Project screenshots used on the site (src/data/projects.ts).
                                              demo notice closed
   mb-hair-salon-{640,960,1280,1600}.webp     MB Hair Salon (the booking section)
   mb-spa-beauty-{640,960,1280,1600}.webp     MB Spa & Beauty: the pool hero with
-                                             the nav, from the live site
+                                             the nav, without the white info bar
+                                             (window 101 px taller, top 900 kept),
+                                             from the live site
   keeper-{640,960,1280,1600}.webp            Keeper
   invoice-{640,960,1280,1600}.webp           Invoice Generator: my own dashboard,
                                              the live app needs a login
