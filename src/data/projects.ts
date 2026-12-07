@@ -75,6 +75,17 @@ export const PROJECTS: Project[] = [
     pageOnly: true,
   },
   {
+    slug: "mb-dental",
+    name: "MB Dental",
+    kind: "Business website",
+    desc: "Professional website for a family dental care practice, built to turn visitors into booked appointments. Patients see each service with a fixed price, meet the doctors, drag a before-and-after slider through a treatment and have a friendly tooth guide them through the site.",
+    stack: ["Vite", "React", "React Router", "Lottie"],
+    url: "https://mb-dentalcare.vercel.app/",
+    shot: webp("mb-dental"),
+    type: "website",
+    pageOnly: true,
+  },
+  {
     slug: "keeper",
     name: "Keeper",
     kind: "Web product",

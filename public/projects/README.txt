@@ -17,6 +17,11 @@ Project screenshots used on the site (src/data/projects.ts).
                                              by Mihailo on 2026-12-03 over the
                                              story map, an open tale and the
                                              Episodes section)
+  mb-dental-{640,960,1280,1600}.webp         MB Dental: the hero with the nav,
+                                             from the live site, the mascot's
+                                             speech bubble hidden (chosen on
+                                             2026-12-08 over Before and after,
+                                             the team and Why MB Dental)
 
 Format
   Desktop 1440x900 @2x, cut to 16:10, WebP at 640/960/1280/1600 px.
@@ -25,6 +30,6 @@ Format
   in a 16:10 browser frame drawn in CSS.
 
 The WebP files come from scripts/capture-projects.mjs on the business-site
-branch (claude/loving-noether-cqi5ff), except web-studio-demo, mb-spa-beauty
-and animated-tales: 1440x900 @2x Playwright screenshots exported with
+branch (claude/loving-noether-cqi5ff), except web-studio-demo, mb-spa-beauty,
+animated-tales and mb-dental: 1440x900 @2x Playwright screenshots exported with
 sharp at the same settings (WebP quality 82, smartSubsample, effort 6).

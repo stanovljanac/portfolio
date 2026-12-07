@@ -16,6 +16,9 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const { experienceLabel } = await import(pathToFileURL(join(ROOT, "src/lib/experience.ts")).href);
+const { PROJECTS } = await import(pathToFileURL(join(ROOT, "src/data/projects.ts")).href);
+/* Every project on /projects/, plus the thesis card. */
+const CARDS = PROJECTS.length + 1;
 const b = await launch();
 let failed = 0;
 const fail = (msg) => {
@@ -101,7 +104,7 @@ log("\n--- /projects/");
     cards: document.querySelectorAll("main .proj, main .thesis").length,
   }));
   log(`no JS: HTTP ${res.status()} | h1: ${r.h1} | groups: ${r.groups} | cards: ${r.cards}`);
-  if (res.status() !== 200 || r.h1 !== "All projects" || r.groups !== "websites, apps, testing" || r.cards !== 7) fail("/projects/ without JavaScript");
+  if (res.status() !== 200 || r.h1 !== "All projects" || r.groups !== "websites, apps, testing" || r.cards !== CARDS) fail("/projects/ without JavaScript");
   await ctx.close();
   const c = await newContext(b);
   const t = await c.newPage();

@@ -16,6 +16,7 @@ The home page has Projects, About, Experience and Contact; a second page lists e
 - [Northlane Studio](https://demostudio.mihailobuilds.com/): professional website for a web agency that serves small businesses (Vite, React, TypeScript)
 - [MB Spa & Beauty](https://mb-spa-beaty.vercel.app/): website for a spa and beauty salon; every room in 3D with its treatments and prices (Next.js, Three.js)
 - [Animated Tales](https://animatedtales.mihailobuilds.com/): website for a YouTube channel of history and myth drawn by hand in 2D, with a story map of every episode by era and region (JavaScript, SVG)
+- [MB Dental](https://mb-dentalcare.vercel.app/): professional website for a family dental care practice; services with fixed prices, the doctors and an interactive before-and-after (Vite, React)
 - [Keeper](https://keeper.mihailobuilds.com/): a 23-module guide to photographing your partner (Next.js, Supabase)
 - [Invoice Generator](https://invoice.mihailobuilds.com/): invoices with tax handling and PDF export, for freelancers (Next.js, Supabase, Resend)
 - [Accessibility CI Testing](https://github.com/stanovljanac/diplomski): bachelor thesis; Playwright and axe-core check a web shop against WCAG in GitHub Actions on every push and pull request
